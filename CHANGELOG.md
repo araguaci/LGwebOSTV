@@ -6,6 +6,12 @@ Mudanças relevantes da Querência (até a 1.3.0, "Meu Menu"). Formato baseado e
 
 ## [Não lançado]
 
+## [2.1.0] - 2026-10-24
+
+### Adicionado
+- Links na linha "Sites" para os players de filmes CineJoy
+  (https://cinejoy.pk/) e Popcorn Movies (https://popcornmovies.ac/).
+
 ## [2.0.0] - 2026-10-23
 
 O projeto passa a se chamar **Querência**: no Sul, o lugar onde a gente se
@@ -77,6 +83,7 @@ sente em casa e para onde sempre volta.
 - Modo simulação no navegador do PC.
 
 [Não lançado]: ./CHANGELOG.md
+[2.1.0]: ./CHANGELOG.md#210---2026-10-24
 [2.0.0]: ./CHANGELOG.md#200---2026-10-23
 [1.3.0]: ./CHANGELOG.md#130---2026-10-23
 [1.2.0]: ./CHANGELOG.md#120---2026-10-23
