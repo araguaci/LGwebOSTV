@@ -1,0 +1,65 @@
+# Changelog
+
+Mudanças relevantes do Meu Menu. Formato baseado em
+[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem
+[SemVer](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+## [1.3.0] - 2026-10-23
+
+### Adicionado
+- API de extensão `window.MeuMenu` com `registerRow` (linhas síncronas ou
+  assíncronas) e `registerAction` (tipos de ação novos).
+- Pasta `js/integrations/` com a integração de modelo `exemplo.js`
+  (desativada por padrão).
+- `config.linhasOcultas` para esconder linhas inteiras.
+- Campos de item `legenda`, `fixavel` e `acao`.
+- Versão do app no rodapé do menu.
+- `package.json` com os comandos `dev`, `check`, `build`, `deploy`, `launch`
+  e `inspect`.
+- `scripts/check.js` (validação), `scripts/sync-version.js` e
+  `scripts/deploy.js` (variável `TV_DEVICE` para outras TVs).
+- Documentação: `README.md`, `docs/ARQUITETURA.md`, `docs/INTEGRACOES.md`
+  e este changelog.
+- Repositório git com tag por versão.
+
+### Alterado
+- `js/app.js` foi dividido em `core.js` (núcleo), `rows.js` (linhas padrão) e
+  `main.js` (início).
+- O foco é preservado por id ao redesenhar, em vez de por posição.
+- Pacotes `.ipk` agora vão para `dist/`.
+- `LEIAME.md` substituído por `README.md`.
+
+## [1.2.0] - 2026-10-23
+
+### Adicionado
+- Tema Artes do Sul (dark): fundo `#0a1118`, cartões `#1e293b`, coral
+  `#FF7F50` e roxo `#691345`.
+- Ícones SVG próprios por app (`js/icons.js`): tv, play, filme, prime,
+  estrela, música, hdmi, globo, pasta, ajustes e folha.
+- Ícone do app no launcher da LG nas cores da marca.
+
+### Corrigido
+- Data no topo com só a primeira letra maiúscula.
+
+## [1.1.0] - 2026-10-23
+
+### Adicionado
+- Linha "Sites" com links que abrem no navegador da TV (`config.links`).
+- Link para https://gaia.artesdosul.com/.
+
+## [1.0.0] - 2026-10-23
+
+### Adicionado
+- Primeira versão: favoritos, entradas HDMI, atalhos do sistema e "Todos os
+  apps" via `listLaunchPoints`.
+- Navegação pelo controle, ponteiro do Magic Remote e botões coloridos para
+  fixar, reordenar e recarregar.
+- Modo simulação no navegador do PC.
+
+[Não lançado]: ./CHANGELOG.md
+[1.3.0]: ./CHANGELOG.md#130---2026-10-23
+[1.2.0]: ./CHANGELOG.md#120---2026-10-23
+[1.1.0]: ./CHANGELOG.md#110---2026-10-23
+[1.0.0]: ./CHANGELOG.md#100---2026-10-23

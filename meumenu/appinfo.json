@@ -1,0 +1,14 @@
+{
+  "id": "com.meumenu.app",
+  "version": "1.3.0",
+  "vendor": "Meu Menu",
+  "type": "web",
+  "main": "index.html",
+  "title": "Meu Menu",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080",
+  "bgColor": "#0a1118",
+  "disableBackHistoryAPI": true,
+  "requiredPermissions": []
+}
