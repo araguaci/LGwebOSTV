@@ -32,8 +32,7 @@ window.MENU_CONFIG = {
   // Sites que abrem no navegador da TV. O "id" só precisa ser único.
   links: [
     { id: "link:gaia", nome: "Gaia", url: "https://gaia.artesdosul.com/", icone: "folha", cor: ADS.emerald },
-    { id: "link:cinejoy", nome: "CineJoy", url: "https://cinejoy.pk/", icone: "filme", cor: ADS.coral },
-    { id: "link:popcorn", nome: "Popcorn Movies", url: "https://popcornmovies.ac/", icone: "play", cor: ADS.gold }
+    { id: "link:cinejoy", nome: "CineJoy", url: "https://cinejoy.pk/", icone: "filme", cor: ADS.coral }
   ],
 
   entradas: [

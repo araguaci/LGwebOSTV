@@ -6,6 +6,9 @@ Mudanças relevantes da Querência (até a 1.3.0, "Meu Menu"). Formato baseado e
 
 ## [Não lançado]
 
+### Removido
+- Link do Popcorn Movies (https://popcornmovies.ac/), que não funciona na TV.
+
 ## [2.1.0] - 2026-10-24
 
 ### Adicionado
