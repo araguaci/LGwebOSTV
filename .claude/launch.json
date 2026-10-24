@@ -2,9 +2,9 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "meumenu",
+      "name": "querencia",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "http-server", "meumenu", "-p", "8080", "-c-1"],
+      "runtimeArgs": ["--yes", "http-server", "querencia", "-p", "8080", "-c-1"],
       "port": 8080
     }
   ]

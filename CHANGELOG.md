@@ -1,10 +1,28 @@
 # Changelog
 
-Mudanças relevantes do Meu Menu. Formato baseado em
+Mudanças relevantes da Querência (até a 1.3.0, "Meu Menu"). Formato baseado em
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem
 [SemVer](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
+
+## [2.0.0] - 2026-10-23
+
+O projeto passa a se chamar **Querência**: no Sul, o lugar onde a gente se
+sente em casa e para onde sempre volta.
+
+### Alterado (quebra compatibilidade)
+- ID do app: `com.meumenu.app` → `com.artesdosul.querencia`. A TV trata como
+  um app novo: desinstale o antigo com
+  `ares-install --device tv --remove com.meumenu.app`.
+- Favoritos fixados pelo controle recomeçam do `config.js` (chave do
+  `localStorage` passou de `meumenu.favoritos` para `querencia.favoritos`).
+- API de integrações: `window.MeuMenu` → `window.Querencia`.
+- Pasta do app: `meumenu/` → `querencia/`; pacote npm `querencia`.
+
+### Alterado
+- Título na TV e no topo da tela: "Querência". Fabricante: "Artes do Sul".
+- O app antigo `com.meumenu.app` fica oculto em "Todos os apps".
 
 ## [1.3.0] - 2026-10-23
 
@@ -59,6 +77,7 @@ Mudanças relevantes do Meu Menu. Formato baseado em
 - Modo simulação no navegador do PC.
 
 [Não lançado]: ./CHANGELOG.md
+[2.0.0]: ./CHANGELOG.md#200---2026-10-23
 [1.3.0]: ./CHANGELOG.md#130---2026-10-23
 [1.2.0]: ./CHANGELOG.md#120---2026-10-23
 [1.1.0]: ./CHANGELOG.md#110---2026-10-23

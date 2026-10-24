@@ -1,8 +1,8 @@
-// Linhas padrão do Meu Menu. "ordem" define a posição (menor = mais acima).
+// Linhas padrão da Querência. "ordem" define a posição (menor = mais acima).
 // Integrações usam a mesma chamada; ver js/integrations/exemplo.js.
 
 (function () {
-  var M = window.MeuMenu;
+  var M = window.Querencia;
 
   function ids(list) {
     return (list || []).map(function (x) { return x.id; });

@@ -1,12 +1,12 @@
-// Núcleo do Meu Menu: estado, render, navegação pelo controle e ações.
-// As linhas da tela NÃO ficam aqui: cada uma é registrada com MeuMenu.registerRow
+// Núcleo da Querência: estado, render, navegação pelo controle e ações.
+// As linhas da tela NÃO ficam aqui: cada uma é registrada com Querencia.registerRow
 // (as padrão em js/rows.js, integrações em js/integrations/). Ver docs/ARQUITETURA.md.
 //
 // ES5 de propósito: o navegador das TVs webOS 4 é Chromium 53.
 
 (function () {
   var cfg = window.MENU_CONFIG;
-  var FAVS_KEY = "meumenu.favoritos";
+  var FAVS_KEY = "querencia.favoritos";
 
   var KEY = {
     LEFT: 37, UP: 38, RIGHT: 39, DOWN: 40, OK: 13, BACK: 461,
@@ -150,7 +150,7 @@
   }
 
   function logError(id, e) {
-    if (window.console) console.error("[Meu Menu] linha " + id + ":", e);
+    if (window.console) console.error("[Querência] linha " + id + ":", e);
   }
 
   function buildRows() {
@@ -425,7 +425,7 @@
 
   // ---------- API pública ----------
 
-  window.MeuMenu = {
+  window.Querencia = {
     version: window.MENU_VERSION || "dev",
 
     // Registra uma linha. itens(ctx) devolve um array de itens ou uma Promise dele.

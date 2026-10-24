@@ -10,7 +10,7 @@ const path = require("path");
 const vm = require("vm");
 
 const root = path.join(__dirname, "..");
-const app = path.join(root, "meumenu");
+const app = path.join(root, "querencia");
 const errors = [];
 
 function read(p) { return fs.readFileSync(p, "utf8"); }

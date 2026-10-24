@@ -6,7 +6,7 @@
 // Guia completo: docs/INTEGRACOES.md
 
 (function () {
-  var M = window.MeuMenu;
+  var M = window.Querencia;
 
   // 1) Uma ação nova. Itens com acao.tipo === "aviso" chamam esta função.
   //    Deve devolver uma Promise (ou nada). Erros viram aviso na tela.

@@ -1,4 +1,4 @@
-// Ícones do Meu Menu no traço Artes do Sul (linha 1.8, cantos arredondados).
+// Ícones da Querência no traço Artes do Sul (linha 1.8, cantos arredondados).
 // Use a chave em "icone" no config.js. A cor vem do CSS (currentColor).
 
 window.MENU_ICONS = {

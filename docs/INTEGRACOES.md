@@ -1,10 +1,10 @@
 # Integrações
 
-Uma integração é um arquivo em `meumenu/js/integrations/` que usa a API
-`window.MeuMenu` para adicionar **linhas** (blocos na tela) e **ações** (o que
+Uma integração é um arquivo em `querencia/js/integrations/` que usa a API
+`window.Querencia` para adicionar **linhas** (blocos na tela) e **ações** (o que
 acontece no OK). O núcleo não precisa mudar.
 
-Modelo pronto: [meumenu/js/integrations/exemplo.js](../meumenu/js/integrations/exemplo.js).
+Modelo pronto: [querencia/js/integrations/exemplo.js](../querencia/js/integrations/exemplo.js).
 
 ## Passo a passo
 
@@ -18,7 +18,7 @@ Modelo pronto: [meumenu/js/integrations/exemplo.js](../meumenu/js/integrations/e
 
 ## API
 
-### `MeuMenu.registerRow(linha)`
+### `Querencia.registerRow(linha)`
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
@@ -43,7 +43,7 @@ console (veja com `npm run inspect`) e a linha fica vazia.
 | `favoriteIds()` | ids fixados |
 | `isTV` | `false` no navegador do PC |
 
-### `MeuMenu.registerAction(tipo, fn)`
+### `Querencia.registerAction(tipo, fn)`
 
 `fn(item, ctx)` roda quando o usuário aperta OK num item com
 `acao.tipo === tipo`. Pode devolver uma Promise; se ela falhar, a mensagem
@@ -53,10 +53,10 @@ aparece na tela.
 
 | Função | Uso |
 |---|---|
-| `MeuMenu.toast(texto)` | aviso rápido na tela |
-| `MeuMenu.refresh()` | remonta as linhas com os dados atuais |
-| `MeuMenu.reload()` | relê os apps da TV e remonta |
-| `MeuMenu.version` | versão do app |
+| `Querencia.toast(texto)` | aviso rápido na tela |
+| `Querencia.refresh()` | remonta as linhas com os dados atuais |
+| `Querencia.reload()` | relê os apps da TV e remonta |
+| `Querencia.version` | versão do app |
 | `Luna.launch(id, params)` / `Luna.openUrl(url)` | abrir apps e sites |
 
 ## Boas práticas

@@ -1,7 +1,7 @@
 # Arquitetura
 
-O Meu Menu é uma página web empacotada como app webOS (`type: "web"`). Não há
-build nem dependências: os arquivos de `meumenu/` vão para a TV como estão.
+A Querência é uma página web empacotada como app webOS (`type: "web"`). Não há
+build nem dependências: os arquivos de `querencia/` vão para a TV como estão.
 
 ## Restrições que guiam o código
 
@@ -24,10 +24,10 @@ Definida em `index.html`. Cada arquivo publica algo em `window` para o próximo:
 | `js/icons.js` | `MENU_ICONS`, `menuIconSvg()` | ícones SVG |
 | `js/config.js` | `MENU_CONFIG` | escolhas do usuário |
 | `js/luna.js` | `Luna` | ponte com os serviços da TV |
-| `js/core.js` | `MeuMenu` | núcleo e API |
+| `js/core.js` | `Querencia` | núcleo e API |
 | `js/rows.js` | (registra linhas) | linhas padrão |
 | `js/integrations/*.js` | (registra linhas/ações) | extensões |
-| `js/main.js` | `MeuMenu.start()` | início |
+| `js/main.js` | `Querencia.start()` | início |
 
 ## Fluxo
 
@@ -64,7 +64,7 @@ só parte dos campos.
 
 ## Ações
 
-`acao.tipo` escolhe a função registrada com `MeuMenu.registerAction`:
+`acao.tipo` escolhe a função registrada com `Querencia.registerAction`:
 
 | Tipo | Campos | Faz |
 |---|---|---|
@@ -78,7 +78,7 @@ simulação.
 
 | id | ordem | Conteúdo |
 |---|---|---|
-| `favoritos` | 10 | ids salvos no `localStorage` (`meumenu.favoritos`) ou `config.favoritos` |
+| `favoritos` | 10 | ids salvos no `localStorage` (`querencia.favoritos`) ou `config.favoritos` |
 | `sites` | 20 | `config.links` |
 | `entradas` | 30 | `config.entradas` instaladas |
 | `sistema` | 40 | `config.sistema` instalados |
@@ -104,5 +104,5 @@ função em `luna.js` usando `request()`.
 
 ## Estado salvo
 
-Só o `localStorage` da TV, na chave `meumenu.favoritos` (array de ids). Ele
+Só o `localStorage` da TV, na chave `querencia.favoritos` (array de ids). Ele
 some se o app for desinstalado ou o Developer Mode expirar.

@@ -1,9 +1,9 @@
-// Configuração do Meu Menu. Edite à vontade e reinstale o app.
+// Configuração da Querência. Edite à vontade e reinstale o app.
 //
 // "favoritos" são os apps que aparecem na primeira linha, na ordem abaixo.
 // O "id" é o ID do app no webOS. Para descobrir IDs, rode no PC:
 //   ares-install --device tv --list
-// ou abra o Meu Menu: a linha "Todos os apps" mostra o ID de cada app (no rodapé do bloco).
+// ou abra a Querência: a linha "Todos os apps" mostra o ID de cada app (no rodapé do bloco).
 // Apps que não estiverem instalados na TV são escondidos automaticamente.
 //
 // "icone" é uma chave de js/icons.js (tv, play, filme, prime, estrela, musica,
@@ -57,6 +57,7 @@ window.MENU_CONFIG = {
     "com.webos.app.lgchannels",
     "com.webos.app.homeconnect",
     "com.webos.app.voice",
-    "com.meumenu.app"
+    "com.artesdosul.querencia",
+    "com.meumenu.app"            // nome antigo (até a 1.3.0)
   ]
 };

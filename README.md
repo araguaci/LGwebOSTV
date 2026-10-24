@@ -1,4 +1,7 @@
-# Meu Menu
+# Querência
+
+> *Querência*: no Sul, o lugar onde a gente se sente em casa e para onde
+> sempre volta. Aqui, a tela inicial da TV.
 
 Launcher próprio para TV LG webOS: rápido, sem propaganda e com o tema
 **Artes do Sul** (coral `#FF7F50` · roxo `#691345`). É um app web (HTML, CSS e
@@ -16,7 +19,7 @@ Testado em: LG 32LR651CBSA, webOS 23 (SDK 8.5). Requer webOS 4 ou mais novo.
 ## Estrutura
 
 ```
-meumenu/                 o app (é isto que vai para a TV)
+querencia/                 o app (é isto que vai para a TV)
   appinfo.json           identidade do app: id, versão, ícones
   index.html             carrega os scripts na ordem certa
   css/style.css          tema Artes do Sul
@@ -24,7 +27,7 @@ meumenu/                 o app (é isto que vai para a TV)
   js/icons.js            ícones SVG
   js/config.js           favoritos, sites, entradas, apps ocultos  <- personalize aqui
   js/luna.js             ponte para os serviços da TV
-  js/core.js             núcleo: render, navegação, ações, API MeuMenu
+  js/core.js             núcleo: render, navegação, ações, API Querencia
   js/rows.js             linhas padrão
   js/integrations/       integrações opcionais (exemplo.js é o modelo)
   js/main.js             início
@@ -43,7 +46,7 @@ Rode na pasta do projeto. Os comandos que falam com a TV (`deploy`, `launch`,
 |---|---|
 | `npm run dev` | abre o menu no navegador do PC em http://localhost:8080 (modo simulação) |
 | `npm run check` | valida appinfo, versões, CHANGELOG, scripts e sintaxe |
-| `npm run build` | `check` + gera `dist/com.meumenu.app_<versão>_all.ipk` |
+| `npm run build` | `check` + gera `dist/com.artesdosul.querencia_<versão>_all.ipk` |
 | `npm run deploy` | `build` + instala na TV + abre o app |
 | `npm run launch` | só abre o app na TV |
 | `npm run inspect` | abre o DevTools do app rodando na TV |
@@ -66,7 +69,7 @@ Na linha **Todos os apps**, o ID de cada app aparece embaixo do bloco focado.
 
 ## Personalizar
 
-Tudo em [meumenu/js/config.js](meumenu/js/config.js):
+Tudo em [querencia/js/config.js](querencia/js/config.js):
 
 ```js
 favoritos: [
@@ -80,7 +83,7 @@ ocultar: ["com.webos.app.discovery"]   // esconde apps de "Todos os apps"
 ```
 
 Ícones disponíveis: `tv`, `play`, `filme`, `prime`, `estrela`, `musica`, `hdmi`,
-`globo`, `pasta`, `ajustes`, `folha` (em [icons.js](meumenu/js/icons.js), onde
+`globo`, `pasta`, `ajustes`, `folha` (em [icons.js](querencia/js/icons.js), onde
 também dá para criar novos). Cores: `ADS.coral`, `roxo`, `sky`, `gold`,
 `emerald`, `slate`.
 
@@ -129,9 +132,9 @@ os apps instalados por você somem: renove no app e rode `npm run deploy`.
 
 Sem root não dá para trocar a tela Home da LG. O mais perto:
 
-1. Com o Meu Menu aberto, segure um número do controle (ex.: `1`) e associe o
+1. Com a Querência aberta, segure um número do controle (ex.: `1`) e associe o
    app. Segurar `1` passa a abrir o menu.
-2. No launcher da LG, mova o Meu Menu para a primeira posição.
+2. No launcher da LG, mova a Querência para a primeira posição.
 3. Desligue recomendações e publicidade em Configurações → Geral (Sobre esta
    TV → Contratos do usuário, e Configurações da Home).
 

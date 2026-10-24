@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const appinfo = JSON.parse(fs.readFileSync(path.join(root, "meumenu", "appinfo.json"), "utf8"));
+const appinfo = JSON.parse(fs.readFileSync(path.join(root, "querencia", "appinfo.json"), "utf8"));
 const device = process.env.TV_DEVICE || "tv";
 const ipk = path.join("dist", `${appinfo.id}_${appinfo.version}_all.ipk`);
 
