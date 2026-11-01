@@ -83,7 +83,7 @@ ocultar: ["com.webos.app.discovery"]   // esconde apps de "Todos os apps"
 ```
 
 Ícones disponíveis: `tv`, `play`, `filme`, `prime`, `estrela`, `musica`, `hdmi`,
-`globo`, `pasta`, `ajustes`, `folha` (em [icons.js](querencia/js/icons.js), onde
+`globo`, `pasta`, `ajustes`, `folha`, `radio` (em [icons.js](querencia/js/icons.js), onde
 também dá para criar novos). Cores: `ADS.coral`, `roxo`, `sky`, `gold`,
 `emerald`, `slate`.
 

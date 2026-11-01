@@ -7,7 +7,7 @@
 // Apps que não estiverem instalados na TV são escondidos automaticamente.
 //
 // "icone" é uma chave de js/icons.js (tv, play, filme, prime, estrela, musica,
-// hdmi, globo, pasta, ajustes, folha). Sem "icone", usa o ícone da própria TV.
+// hdmi, globo, pasta, ajustes, folha, radio). Sem "icone", usa o ícone da própria TV.
 // "cor" é a cor do ícone e da faixa do bloco: use a paleta Artes do Sul abaixo.
 
 var ADS = {
@@ -32,7 +32,8 @@ window.MENU_CONFIG = {
   // Sites que abrem no navegador da TV. O "id" só precisa ser único.
   links: [
     { id: "link:gaia", nome: "Gaia", url: "https://gaia.artesdosul.com/", icone: "folha", cor: ADS.emerald },
-    { id: "link:cinejoy", nome: "CineJoy", url: "https://cinejoy.pk/", icone: "filme", cor: ADS.coral }
+    { id: "link:cinejoy", nome: "CineJoy", url: "https://cinejoy.pk/", icone: "filme", cor: ADS.coral },
+    { id: "link:radiomariae", nome: "Rádio Maria", url: "https://radiomariae.com/", icone: "radio", cor: ADS.gold }
   ],
 
   entradas: [
