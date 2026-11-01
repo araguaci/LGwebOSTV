@@ -52,7 +52,9 @@ Rode na pasta do projeto. Os comandos que falam com a TV (`deploy`, `launch`,
 | `npm run inspect` | abre o DevTools do app rodando na TV |
 
 No PC (modo simulação) use setas, Enter, Esc e as teclas R/G/Y/B no lugar dos
-botões coloridos. Para usar outra TV: `$env:TV_DEVICE = "sala"; npm run deploy`.
+botões coloridos. Para usar outra TV: `$env:TV_DEVICE = "sala"; npm run deploy`
+(Windows) ou `TV_DEVICE=sala npm run deploy` (Linux). Primeira vez? Siga o
+[guia passo a passo](#guia-passo-a-passo-do-zero-ao-deploy).
 
 ## Uso na TV
 
@@ -90,43 +92,229 @@ também dá para criar novos). Cores: `ADS.coral`, `roxo`, `sky`, `gold`,
 Os favoritos fixados pelo controle ficam salvos na TV e têm prioridade sobre a
 lista do config.
 
-## Configurar o ambiente (primeira vez)
+## Guia passo a passo: do zero ao deploy
 
-### PC (Windows)
+Este roteiro leva um PC sem nada instalado até a Querência rodando na TV. Cada
+passo traz o comando para **Windows (PowerShell)** e **Linux (bash)**. No macOS
+valem os comandos de Linux.
+
+### 0. O que você vai precisar
+
+| Item | Para quê | Link |
+|---|---|---|
+| TV LG com webOS 4 ou mais novo | onde o app roda | — |
+| PC e TV na **mesma rede** | o PC instala o app pela rede local | — |
+| Conta de desenvolvedor LG (grátis) | entrar no app Developer Mode | [webostv.developer.lge.com](https://webostv.developer.lge.com/) |
+| App **Developer Mode** (na TV) | libera a instalação de apps próprios | [Guia do Developer Mode](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app) |
+| **Node.js 18+** (com npm) | roda os scripts e o webOS CLI | [nodejs.org](https://nodejs.org/) |
+| **webOS CLI** (`@webos-tools/cli`) | empacota, instala e abre o app na TV (`ares-*`) | [instalação](https://webostv.developer.lge.com/develop/tools/cli-installation) · [guia de comandos](https://webostv.developer.lge.com/develop/tools/cli-dev-guide) · [npm](https://www.npmjs.com/package/@webos-tools/cli) |
+| **Git** | baixar o projeto e versionar | [git-scm.com](https://git-scm.com/downloads) |
+| `http-server` | modo simulação no PC (baixado sozinho pelo `npx`) | [npm](https://www.npmjs.com/package/http-server) |
+
+O projeto não tem dependências de npm: não há `npm install` a rodar dentro
+dele. As únicas peças externas são o Node.js, o Git e o webOS CLI (global).
+
+### 1. Instalar Node.js e Git
+
+**Windows (PowerShell):**
+
+```powershell
+winget install OpenJS.NodeJS.LTS
+winget install Git.Git
+```
+
+Feche e abra o PowerShell de novo para o `PATH` ser atualizado. Sem `winget`,
+baixe os instaladores nos links da tabela.
+
+**Linux (Debian/Ubuntu):**
+
+```bash
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+sudo apt install -y nodejs git
+```
+
+Em outras distros use o gerenciador de pacotes ou o [nvm](https://github.com/nvm-sh/nvm).
+
+Confira (as duas plataformas):
+
+```bash
+node -v    # v18 ou mais novo
+npm -v
+git --version
+```
+
+### 2. Instalar o webOS CLI
 
 ```bash
 npm install -g @webos-tools/cli
+ares -V
 ```
 
-Precisa do Node.js 18 ou superior.
+No **Linux**, se o `npm -g` pedir permissão, não use `sudo`: configure um
+prefixo do usuário uma vez e rode o comando acima de novo.
 
-### TV
+```bash
+npm config set prefix ~/.npm-global
+echo 'export PATH="$HOME/.npm-global/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+```
 
-1. Crie uma conta em webostv.developer.lge.com.
-2. Na LG Content Store, instale **Developer Mode** e entre com a conta.
-3. Ligue **Dev Mode Status** (a TV reinicia) e depois **Key Server**.
-4. Anote o **IP** e a **Passphrase** mostrados no app.
+No **Windows**, se o PowerShell bloquear `ares` com "execução de scripts
+desabilitada", libere só para o seu usuário:
 
-### Ligar o PC à TV
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+### 3. Baixar o projeto
+
+```bash
+git clone <URL_DO_REPOSITORIO> TVLGWebOS
+cd TVLGWebOS
+npm run check
+```
+
+Sem repositório remoto, copie a pasta inteira (incluindo `.git`) e entre nela.
+O `npm run check` deve terminar com `OK: com.artesdosul.querencia <versão>`.
+
+### 4. Preparar a TV
+
+1. Crie a conta em [webostv.developer.lge.com](https://webostv.developer.lge.com/).
+2. Na TV, abra a **LG Content Store**, procure **Developer Mode**, instale e
+   entre com a conta.
+3. Ligue **Dev Mode Status**. A TV reinicia.
+4. Abra o Developer Mode de novo e ligue **Key Server**.
+5. Anote o **IP** e a **Passphrase** que aparecem na tela. Não salve esses
+   dados em arquivos do projeto (veja a seção 8).
+
+Dica: reserve um IP fixo para a TV no roteador (DHCP estático), senão o
+endereço pode mudar e o deploy para de achar a TV.
+
+### 5. Ligar o PC à TV
+
+Os comandos são iguais nas duas plataformas. Troque `IP_DA_TV` e
+`SUA_PASSPHRASE` pelos valores da TV **só no terminal**:
 
 ```bash
 ares-setup-device --add tv --info "host=IP_DA_TV" --info "port=9922" --info "username=prisoner" --info "default=true"
-```
-```bash
 ares-novacom --device tv --getkey
-```
-```bash
 ares-setup-device --modify tv --info "privatekey=tv_webos" --info "passphrase=SUA_PASSPHRASE"
-```
-```bash
 ares-device --device tv --system-info
 ```
 
-O `--getkey` baixa a chave, mas não grava a passphrase: o terceiro comando é
-obrigatório, senão aparece `All configured authentication methods failed`.
+No PowerShell, rode um comando por vez. O último deve mostrar modelo e versão
+do webOS. O `--getkey` baixa a chave, mas não grava a passphrase: o terceiro
+comando é obrigatório, senão aparece `All configured authentication methods
+failed`.
 
-A sessão do Developer Mode tem prazo (veja "Login Session" no app). Se expirar,
-os apps instalados por você somem: renove no app e rode `npm run deploy`.
+Onde o CLI guarda isso (fora do projeto, nunca vai para o git):
+
+| | Windows | Linux |
+|---|---|---|
+| chave privada | `%USERPROFILE%\.ssh\tv_webos` | `~/.ssh/tv_webos` |
+| dispositivos (IP, passphrase) | `%USERPROFILE%\.webos\` | `~/.webos/` |
+
+### 6. Testar no PC (opcional)
+
+```bash
+npm run dev
+```
+
+Abra http://localhost:8080. Use setas, Enter, Esc e R/G/Y/B no lugar dos
+botões coloridos. Pare com `Ctrl+C`.
+
+### 7. Personalizar, versionar e publicar na TV
+
+1. Edite [querencia/js/config.js](querencia/js/config.js) (veja
+   [Personalizar](#personalizar)).
+2. Registre a mudança em `CHANGELOG.md`, seção `## [Não lançado]`.
+3. Teste: `npm run check` e, se quiser, `npm run dev`.
+4. Feche a versão (seção [Versões](#versões)):
+
+   **Windows (PowerShell):**
+   ```powershell
+   git add CHANGELOG.md querencia
+   npm version minor
+   ```
+
+   **Linux (bash):**
+   ```bash
+   git add CHANGELOG.md querencia
+   npm version minor
+   ```
+
+5. Publique:
+
+   ```bash
+   npm run deploy
+   ```
+
+   Isso valida, gera `dist/com.artesdosul.querencia_<versão>_all.ipk` com o
+   `ares-package`, instala na TV e abre o app.
+
+Para outra TV cadastrada com outro nome no passo 5:
+
+```powershell
+# Windows
+$env:TV_DEVICE = "sala"; npm run deploy
+```
+```bash
+# Linux
+TV_DEVICE=sala npm run deploy
+```
+
+Sempre gere o `.ipk` com `npm run build`/`npm run deploy`. Pacotes montados à
+mão (com `ar`/`tar`) costumam ser recusados pela TV com `IPK Extraction
+Failure`.
+
+### 8. Dados sensíveis
+
+O que **não** pode ir para o git, para o Google Drive compartilhado nem para
+o código do app:
+
+| Dado | Onde fica | Cuidado |
+|---|---|---|
+| IP da TV, passphrase | `~/.webos/` (perfil do usuário) | digite só no terminal; não cole em README, issues ou scripts |
+| chave `tv_webos` | `~/.ssh/` | é o acesso de desenvolvedor à TV; se vazar, desligue e religue o Key Server para gerar outra |
+| conta LG | navegador / app da TV | não guarde no projeto |
+| tokens de APIs usadas por integrações | `querencia/js/secrets.local.js` | ignorado pelo git, ver abaixo |
+
+Regras do projeto:
+
+- Tudo dentro de `querencia/` vai para o pacote `.ipk` e pode ser lido por
+  quem tiver acesso à TV. Prefira APIs públicas ou com chaves de baixo risco.
+- Se uma integração precisar de chave, crie `querencia/js/secrets.local.js`
+  (já está no `.gitignore`), carregue-o no `index.html` antes da integração e
+  deixe no git só um modelo sem valores, `secrets.example.js`:
+
+  ```js
+  // secrets.example.js -> copie para secrets.local.js e preencha
+  window.MENU_SECRETS = { clima: { apiKey: "" } };
+  ```
+
+  Quem clonar o projeto precisa criar o `secrets.local.js` antes do
+  `npm run check`, senão o check acusa script ausente.
+- `.env`, `*.local.js`, `*.key`, `*.pem` e a pasta `dist/` estão no
+  `.gitignore`. Antes de cada commit, confira com `git status` e
+  `git diff --cached`.
+- Se um segredo for commitado por engano, troque o segredo (apagar o commit
+  não basta, ele continua no histórico e em clones).
+- O projeto pode viver no Google Drive, mas a pasta `.git` sincronizada é
+  frágil: evite trabalhar nela em dois PCs ao mesmo tempo e prefira um remoto
+  privado (GitHub/GitLab) para backup.
+
+### 9. Problemas comuns
+
+| Erro | Causa provável | Solução |
+|---|---|---|
+| `All configured authentication methods failed` | passphrase não gravada | rode o 3º comando do passo 5 |
+| `connect ECONNREFUSED` / timeout | TV desligada, IP mudou ou Dev Mode desligado | confira IP no app Developer Mode e `ares-setup-device --modify tv --info "host=NOVO_IP"` |
+| `IPK Extraction Failure` | pacote inválido ou TV sem espaço | gere de novo com `npm run build`; se persistir, desinstale apps de teste |
+| app sumiu da TV | sessão do Developer Mode expirou | abra o Developer Mode, renove (**Extend**) e rode `npm run deploy` |
+| `ares` não é reconhecido | CLI fora do `PATH` | reabra o terminal; no Linux confira o prefixo do passo 2 |
+| `npm run check` falha em versão | versões fora de sincronia | `node scripts/sync-version.js` |
+
+A sessão do Developer Mode tem prazo (veja "Login Session" no app). Renove
+antes de vencer para não perder os apps instalados.
 
 ## Usar como menu principal
 

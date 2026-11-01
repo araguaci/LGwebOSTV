@@ -10,3 +10,12 @@ node_modules/
 # Google Drive / Windows
 desktop.ini
 Thumbs.db
+
+# dados sensíveis (ver README, seção "Dados sensíveis")
+.env
+.env.*
+*.local.js
+*.key
+*.pem
+tv_webos
+novacom-devices.json
