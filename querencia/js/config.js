@@ -51,7 +51,7 @@ window.MENU_CONFIG = {
 
   // Linhas que não devem aparecer (ids: favoritos, sites, entradas, sistema, todos
   // ou o id de uma integração).
-  linhasOcultas: [],
+  linhasOcultas: ["todos"],
 
   // IDs que nunca devem aparecer em "Todos os apps" (propaganda, lojas, etc.)
   ocultar: [

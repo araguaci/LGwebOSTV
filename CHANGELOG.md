@@ -6,6 +6,18 @@ Mudanças relevantes da Querência (até a 1.3.0, "Meu Menu"). Formato baseado e
 
 ## [Não lançado]
 
+## [2.2.1] - 2026-12-02
+
+### Corrigido
+- Linha "Favoritos" sumia quando todos os favoritos eram desfixados pelo
+  controle (lista vazia gravada na TV). Agora uma lista vazia volta aos
+  favoritos do `config.js`.
+
+### Alterado
+- Linha "Todos os apps" oculta por padrão (`linhasOcultas: ["todos"]`). No
+  webOS 23 (TV LG 32LR651CBSA) a listagem de apps já é recusada
+  (`Denied method call "listLaunchPoints"`), então a linha não aparecia.
+
 ## [2.2.0] - 2026-11-01
 
 ### Adicionado

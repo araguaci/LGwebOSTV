@@ -107,7 +107,9 @@
 
   function favoriteIds() {
     var defaults = cfg.favoritos.map(function (f) { return f.id; });
-    return storageGet(FAVS_KEY, defaults);
+    // An empty saved list falls back to the config, so the row never vanishes.
+    var saved = storageGet(FAVS_KEY, null);
+    return saved && saved.length ? saved : defaults;
   }
 
   function context() {
