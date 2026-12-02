@@ -186,8 +186,13 @@ O `npm run check` deve terminar com `OK: com.artesdosul.querencia <versão>`.
 5. Anote o **IP** e a **Passphrase** que aparecem na tela. Não salve esses
    dados em arquivos do projeto (veja a seção 8).
 
-Dica: reserve um IP fixo para a TV no roteador (DHCP estático), senão o
-endereço pode mudar e o deploy para de achar a TV.
+Dica: se puder, reserve um IP fixo para a TV no roteador (DHCP estático).
+Sem isso o endereço pode mudar quando a TV reinicia; o `npm run deploy`
+percebe, procura a TV na rede local pela porta do Developer Mode (9922) e
+atualiza o cadastro do `ares` sozinho. Com mais de uma TV em Developer Mode
+na mesma rede, defina `TV_MAC` com o MAC da TV certa
+(`$env:TV_MAC = "E0:85:4D:00:00:00"` no PowerShell, `TV_MAC=... npm run deploy`
+no Linux).
 
 ### 5. Ligar o PC à TV
 
@@ -307,7 +312,7 @@ Regras do projeto:
 | Erro | Causa provável | Solução |
 |---|---|---|
 | `All configured authentication methods failed` | passphrase não gravada | rode o 3º comando do passo 5 |
-| `connect ECONNREFUSED` / timeout | TV desligada, IP mudou ou Dev Mode desligado | confira IP no app Developer Mode e `ares-setup-device --modify tv --info "host=NOVO_IP"` |
+| `connect ECONNREFUSED` / timeout | TV desligada, IP mudou ou Dev Mode desligado | o `npm run deploy` já procura a TV se o IP mudou; se ele disser que não achou, ligue o Dev Mode e o Key Server na TV. À mão: `ares-setup-device --modify tv --info "host=NOVO_IP"` |
 | `IPK Extraction Failure` | pacote inválido ou TV sem espaço | gere de novo com `npm run build`; se persistir, desinstale apps de teste |
 | app sumiu da TV | sessão do Developer Mode expirou | abra o Developer Mode, renove (**Extend**) e rode `npm run deploy` |
 | `ares` não é reconhecido | CLI fora do `PATH` | reabra o terminal; no Linux confira o prefixo do passo 2 |

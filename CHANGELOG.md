@@ -6,6 +6,14 @@ Mudanças relevantes da Querência (até a 1.3.0, "Meu Menu"). Formato baseado e
 
 ## [Não lançado]
 
+## [2.3.0] - 2026-12-02
+
+### Adicionado
+- `npm run deploy` acha a TV sozinho quando o IP dela muda: se a TV não
+  responde no IP cadastrado, o script procura na rede local quem está com a
+  porta do Developer Mode (9922) aberta e atualiza o cadastro do `ares`.
+  Com mais de uma TV na rede, a variável `TV_MAC` escolhe a certa.
+
 ## [2.2.2] - 2026-12-02
 
 ### Corrigido
