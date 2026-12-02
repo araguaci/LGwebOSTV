@@ -6,6 +6,18 @@ Mudanças relevantes da Querência (até a 1.3.0, "Meu Menu"). Formato baseado e
 
 ## [Não lançado]
 
+## [2.2.2] - 2026-12-02
+
+### Corrigido
+- Segurar o botão vermelho apagava vários favoritos: a tecla repetida contava
+  como apertos novos e o foco pulava para o app seguinte. Agora segurar o
+  vermelho conta como um aperto só.
+
+### Alterado
+- Tirar um favorito pede confirmação: o primeiro aperto do vermelho mostra
+  "Aperte o vermelho de novo para tirar …", e só um segundo aperto no mesmo
+  app em até 3 segundos tira. Fixar continua com um aperto só.
+
 ## [2.2.1] - 2026-12-02
 
 ### Corrigido

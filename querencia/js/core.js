@@ -23,6 +23,8 @@
   var lastCol = {};       // coluna lembrada por id de linha
   var rowsEl;
   var renderPending = false;
+  var UNPIN_CONFIRM_MS = 3000;
+  var pendingUnpin = null; // { id, until }: first red press on a favorite
 
   // ---------- utilidades ----------
 
@@ -47,12 +49,12 @@
   }
 
   var toastTimer;
-  function toast(msg) {
+  function toast(msg, ms) {
     var el = document.getElementById("toast");
     el.textContent = msg;
     el.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.hidden = true; }, 2200);
+    toastTimer = setTimeout(function () { el.hidden = true; }, ms || 2200);
   }
 
   function escapeHtml(s) {
@@ -306,6 +308,14 @@
     var favs = favoriteIds();
     var i = favs.indexOf(item.id);
     if (i >= 0) {
+      // Removing needs a second press on the same item within UNPIN_CONFIRM_MS.
+      var now = Date.now();
+      if (!pendingUnpin || pendingUnpin.id !== item.id || now > pendingUnpin.until) {
+        pendingUnpin = { id: item.id, until: now + UNPIN_CONFIRM_MS };
+        toast("Aperte o vermelho de novo para tirar " + item.nome, UNPIN_CONFIRM_MS);
+        return;
+      }
+      pendingUnpin = null;
       favs.splice(i, 1);
       toast(item.nome + " removido dos favoritos");
     } else {
@@ -371,7 +381,18 @@
   // ---------- eventos ----------
 
   function bindEvents() {
+    // A held key repeats keydown; each red press must be a fresh press.
+    var redHeld = false;
+    document.addEventListener("keyup", function (e) {
+      if (e.keyCode === KEY.RED || e.keyCode === 82) redHeld = false;
+    });
+    window.addEventListener("blur", function () { redHeld = false; });
+
     document.addEventListener("keydown", function (e) {
+      if (e.keyCode === KEY.RED || e.keyCode === 82) {
+        if (e.repeat || redHeld) { e.preventDefault(); return; }
+        redHeld = true;
+      }
       switch (e.keyCode) {
         case KEY.LEFT: move(0, -1); break;
         case KEY.RIGHT: move(0, 1); break;
